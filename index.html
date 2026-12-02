@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8e9ef">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mom Care">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Mom's Pregnancy Care</title>
+<style>
+:root{--pink:#f7e5ed;--rose:#a84e72;--ink:#342b30;--muted:#776d72;--card:#fff;--line:#eadde3;--green:#287d59}
+*{box-sizing:border-box}body{margin:0;background:#fff9fb;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:22px 18px 16px;background:linear-gradient(135deg,#f9e6ee,#fff4e9);border-radius:0 0 25px 25px}
+h1{font-size:23px;margin:0 0 5px}h2{font-size:18px;margin:0 0 12px}p{line-height:1.45}
+.small{font-size:12px;color:var(--muted)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+button,select,input{font:inherit}button{border:0;border-radius:12px;padding:10px 13px;background:var(--rose);color:white;font-weight:600}
+button.secondary{background:#f2e8ed;color:var(--rose)}button.danger{background:#f8e6e6;color:#9a3434}
+nav{display:flex;gap:7px;overflow:auto;padding:12px 12px 4px;position:sticky;top:0;background:#fff9fb;z-index:5}
+nav button{white-space:nowrap;background:#f2e8ed;color:var(--rose);padding:9px 12px}nav button.active{background:var(--rose);color:white}
+main{padding:14px;max-width:760px;margin:auto}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin:10px 0;box-shadow:0 3px 12px #5b26300a}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}
+input,select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;background:white;color:var(--ink)}
+.food{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f3ebef}.food:last-child{border:0}
+.food input{width:19px;height:19px;margin-top:2px;accent-color:var(--rose)}
+.pill{display:inline-block;background:#f7eaf0;color:var(--rose);padding:5px 9px;border-radius:20px;font-size:12px}
+.progress{height:8px;background:#f1e7eb;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;background:#c66c91}
+.hidden{display:none!important}.muted{color:var(--muted)}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+footer{text-align:center;padding:24px;color:var(--muted);font-size:12px}
+@media(min-width:650px){main{padding:22px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><h1>Mom's Pregnancy Care ❤️</h1><div class="small" id="subtitle">মায়ের প্রতিদিনের যত্ন</div></div><button class="secondary" id="langBtn">English</button></div>
+ <div class="row" style="margin-top:16px"><div><div class="small" id="journeyLabel">আমার Pregnancy Journey</div><strong id="weekDisplay">সপ্তাহ সেট করুন</strong></div><span class="pill" id="monthDisplay">৪০ সপ্তাহের যাত্রা</span></div>
+ <div style="margin-top:10px"><div class="progress"><span id="journeyProgress" style="width:0%"></span></div></div>
+</header>
+<nav>
+ <button class="active" data-tab="today" id="navToday">আজকের খাবার</button>
+ <button data-tab="chart" id="navChart">খাবারের চার্ট</button>
+ <button data-tab="meds" id="navMeds">ওষুধ</button>
+ <button data-tab="water" id="navWater">পানি</button>
+ <button data-tab="settings" id="navSettings">সেটিংস</button>
+</nav>
+<main>
+<section id="today" class="tab">
+ <div class="card">
+  <div class="row"><h2 id="todayTitle">আজকের খাবারের তালিকা</h2><span class="pill" id="dateText"></span></div>
+  <p class="small" id="todayHint">প্রতি বেলা থেকে মা যা খাবেন, সেটিতে টিক দিন। একাধিক অপশনও বেছে নিতে পারবেন।</p>
+  <div id="todayMeals"></div>
+ </div>
+ <div class="card"><h2 id="todayMedsTitle">আজকের ওষুধ</h2><div id="todayMeds"></div></div>
+</section>
+<section id="chart" class="tab hidden">
+ <div class="card">
+  <h2 id="chartTitle">১০ মাসের খাবারের চার্ট</h2>
+  <label id="weekSelectLabel">সপ্তাহ নির্বাচন</label><select id="weekSelect"></select>
+  <p class="small" id="chartHint">প্রতিটি বেলায় ৩–৪টি বিকল্প। খাবারের তালিকা সাধারণ নমুনা; ব্যক্তিগত প্রয়োজন অনুযায়ী পরিবর্তন করুন।</p>
+  <div id="chartMeals"></div>
+ </div>
+ <div class="card">
+  <h2 id="addFoodTitle">নিজের খাবার যোগ করুন</h2>
+  <label id="foodNameLabel">খাবারের নাম</label><input id="foodName" placeholder="যেমন: সবজি খিচুড়ি">
+  <label id="foodMealLabel">কোন বেলা?</label><select id="foodMeal"></select>
+  <div class="actions"><button id="addFoodBtn">খাবার যোগ করুন</button></div>
+  <div id="customFoods"></div>
+ </div>
+</section>
+<section id="meds" class="tab hidden">
+ <div class="card">
+  <h2 id="medTitle">ওষুধ ও ভিটামিন</h2>
+  <label id="medNameLabel">ওষুধের নাম</label><input id="medName" placeholder="যেমন: চিকিৎসকের দেওয়া ভিটামিন">
+  <div class="grid"><div><label id="doseLabel">ডোজ</label><input id="medDose" placeholder="যেমন: 1 tablet"></div><div><label id="timeLabel">সময়</label><input id="medTime" type="time" value="08:00"></div></div>
+  <label id="freqLabel">কতবার?</label><select id="medFreq"><option>প্রতিদিন একবার</option><option>প্রতিদিন দুইবার</option><option>প্রতিদিন তিনবার</option><option>ডাক্তারের নির্দেশ অনুযায়ী</option></select>
+  <div class="actions"><button id="saveMedBtn">ওষুধ সংরক্ষণ</button></div>
+  <div id="medList"></div>
+ </div>
+</section>
+<section id="water" class="tab hidden">
+ <div class="card">
+  <h2 id="waterTitle">পানি খাওয়ার হিসাব 💧</h2><p class="small" id="waterHint">ডাক্তারের পরামর্শ অনুযায়ী নিজের দৈনিক লক্ষ্য ঠিক করুন।</p>
+  <div class="row"><strong><span id="waterCount">0</span> / <span id="waterGoalText">8</span> <span id="glassText">গ্লাস</span></strong><button id="addWaterBtn">+ ১ গ্লাস</button></div>
+  <label id="goalLabel">দৈনিক লক্ষ্য (গ্লাস)</label><input id="waterGoal" type="number" min="1" max="20" value="8">
+  <div class="actions"><button class="secondary" id="resetWaterBtn">আজকের হিসাব রিসেট</button></div>
+ </div>
+</section>
+<section id="settings" class="tab hidden">
+ <div class="card">
+  <h2 id="settingsTitle">সেটিংস</h2>
+  <label id="currentWeekLabel">বর্তমান গর্ভাবস্থার সপ্তাহ (১–৪০)</label><input id="currentWeek" type="number" min="1" max="40" placeholder="যেমন: ১৪">
+  <div class="actions"><button id="saveWeekBtn">সপ্তাহ সংরক্ষণ</button></div>
+  <p class="small" id="weekNote">সঠিক সপ্তাহটি Neuvola/আল্ট্রাসাউন্ডের তারিখ অনুযায়ী দিন।</p>
+ </div>
+ <div class="card">
+  <h2 id="reminderTitle">রিমাইন্ডার</h2>
+  <p class="small" id="reminderNote">iPhone-এ Home Screen-এ যোগ করার পর Notification অনুমতি চাইতে পারবেন। নির্ভরযোগ্য নির্দিষ্ট-সময় নোটিফিকেশনের জন্য আলাদা push-notification সার্ভার প্রয়োজন হতে পারে।</p>
+  <button id="notifyBtn">Notification অনুমতি দিন</button>
+  <p class="small" id="notifyStatus"></p>
+ </div>
+ <div class="card"><h2 id="dataTitle">ডেটা</h2><p class="small" id="dataNote">তথ্য এই ফোনের ব্রাউজারে সংরক্ষিত থাকবে। Safari-এর Website Data মুছে ফেললে তথ্য হারাতে পারে।</p><button class="secondary" id="exportBtn">Backup ডাউনলোড</button></div>
+</section>
+</main>
+<footer>Mom's Pregnancy Care · Finland & Bangladesh food ideas<br>সাধারণ খাদ্য-পরিকল্পনা; চিকিৎসকের পরামর্শের বিকল্প নয়।</footer>
+<script src="app.js"></script>
+</body></html>

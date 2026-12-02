@@ -1,0 +1,40 @@
+const $=id=>document.getElementById(id);
+const mealsBn=["সকালের নাশতা","সকাল ১১টার নাশতা","দুপুরের খাবার","বিকেলের নাশতা","রাতের খাবার"];
+const mealsEn=["Breakfast","Morning snack","Lunch","Afternoon snack","Dinner"];
+const menus=[
+[["রুটি + ডিম সেদ্ধ + শসা","ওটস + পাস্তুরিত দুধ + কলা","সবজি দিয়ে সুজি","ব্রাউন ব্রেড + ভালোভাবে রান্না করা অমলেট"],["আপেল","কমলা","পাস্তুরিত দই + বাদাম"],["ভাত + মুরগি + ডাল + সবজি","ভাত + ভালোভাবে রান্না করা কম পারদযুক্ত মাছ + সবজি","রুটি + ডাল + সবজি","সবজি ও ডিমের খিচুড়ি"],["কলা + দুধ","ফল + বাদাম","ব্রেড + পাস্তুরিত চিজ"],["রুটি + মুরগির ঝোল + সবজি","ভাত + ডিমের তরকারি + সবজি","সবজি খিচুড়ি + দই","মাছ + আলু + সবজি"]],
+[["সবজি অমলেট + ব্রেড","দুধ দিয়ে ওটস + বেরি","রুটি + ডাল","পোরিজ + কলা"],["নাশপাতি","কিউই","দই + ফল"],["ভাত + ডাল + মুরগি","ভাত + রান্না করা স্যামন + সবজি","রুটি + সবজি + ডিম","মাছের ঝোল + ভাত"],["কমলা + বাদাম","দুধ + কলা","ফল + দই"],["রুটি + মাছের ঝোল","ভাত + মুরগি + সবজি","সবজি স্যুপ + ব্রেড + ডিম","ডাল + ভাত + সবজি"]],
+[["ডিম + ব্রাউন ব্রেড","ওটস + দুধ + আপেল","রুটি + সবজি ভাজি","চিড়া + পাস্তুরিত দুধ + কলা"],["কলা","বেরি","দই + বাদাম"],["ভাত + ভালোভাবে রান্না করা গরুর মাংস + সবজি","ভাত + ডাল + ডিম","রুটি + মুরগির তরকারি","মাছ + ভাত + সবজি"],["ফল + দুধ","বাদাম + আপেল","ব্রেড + পাস্তুরিত চিজ"],["সবজি খিচুড়ি + ডিম","রুটি + ডাল + সবজি","ভাত + রান্না করা মাছ","চিকেন স্যুপ + ব্রেড"]],
+[["রুটি + ডিম + সবজি","ওটস + দুধ + বেরি","পোরিজ + কলা","ব্রাউন ব্রেড + পিনাট বাটার"],["কমলা","আপেল","পাস্তুরিত দই + ফল"],["ভাত + মুরগি + ডাল","ভাত + রান্না করা মাছ + সবজি","আলু + ডিম + সবজি","রুটি + ডাল + মুরগি"],["কলা + বাদাম","দুধ + ব্রেড","ফল + দই"],["রুটি + মুরগির ঝোল","সবজি স্যুপ + ডিম + ব্রেড","ভাত + ডাল + সবজি","মাছ + আলু + সবজি"]]
+];
+const state=JSON.parse(localStorage.getItem("momcare")||"{}");
+Object.assign(state,{week:state.week||null,customFoods:state.customFoods||[],meds:state.meds||[],checks:state.checks||{},water:state.water||{},goal:state.goal||8,lang:state.lang||"bn"});
+function save(){localStorage.setItem("momcare",JSON.stringify(state));}
+function weekNow(){return Math.max(1,Math.min(40,Number(state.week)||1))}
+function monthNow(){return Math.min(10,Math.ceil(weekNow()/4));}
+function weekKey(){return new Date().toISOString().slice(0,10)}
+function dayIndex(){return Math.floor((Date.now()/86400000))%7}
+function weeklyMenu(week){return menus[(Math.floor((week-1)/4))%4]}
+function labelMeal(i){return (state.lang==="bn"?mealsBn:mealsEn)[i]}
+function foodList(week,day,meal){let list=weeklyMenu(week)[meal].slice();let extra=state.customFoods.filter(f=>f.meal===meal&&(!f.week||f.week===week));return list.concat(extra.map(f=>f.name))}
+function checkedKey(w,d,m,f){return `${w}-${d}-${m}-${f}`}
+function renderMealBlocks(target,week,day){target.innerHTML="";for(let m=0;m<5;m++){let box=document.createElement("div");box.className="card";box.innerHTML=`<h2>${labelMeal(m)}</h2>`;foodList(week,day,m).forEach((food,fi)=>{let key=checkedKey(week,day,m,fi),row=document.createElement("label");row.className="food";let cb=document.createElement("input");cb.type="checkbox";cb.checked=!!state.checks[key];cb.onchange=()=>{state.checks[key]=cb.checked;save()};let span=document.createElement("span");span.textContent=food;row.append(cb,span);box.append(row)});target.append(box)}}
+function render(){let bn=state.lang==="bn";$("langBtn").textContent=bn?"English":"বাংলা";$("weekDisplay").textContent=state.week?(bn?`গর্ভাবস্থার ${weekNow()}তম সপ্তাহ`:`Pregnancy week ${weekNow()}`):(bn?"সপ্তাহ সেট করুন":"Set pregnancy week");$("monthDisplay").textContent=bn?`${monthNow()}তম মাস`:`Month ${monthNow()}`;$("journeyProgress").style.width=(weekNow()/40*100)+"%";$("dateText").textContent=new Date().toLocaleDateString(bn?"bn-BD":"en-GB");$("currentWeek").value=state.week||"";
+let sel=$("weekSelect");if(!sel.options.length){for(let w=1;w<=40;w++){let o=document.createElement("option");o.value=w;o.textContent=bn?`সপ্তাহ ${w} · মাস ${Math.min(10,Math.ceil(w/4))}`:`Week ${w} · Month ${Math.min(10,Math.ceil(w/4))}`;sel.append(o)}}sel.value=weekNow();renderMealBlocks($("todayMeals"),weekNow(),dayIndex());renderMealBlocks($("chartMeals"),Number(sel.value),dayIndex());
+$("foodMeal").innerHTML=mealsBn.map((m,i)=>`<option value="${i}">${labelMeal(i)}</option>`).join("");
+$("customFoods").innerHTML="";state.customFoods.forEach((f,i)=>{let d=document.createElement("div");d.className="row food";d.innerHTML=`<span>${f.name} · ${labelMeal(f.meal)}</span>`;let b=document.createElement("button");b.className="danger";b.textContent=bn?"মুছুন":"Delete";b.onclick=()=>{state.customFoods.splice(i,1);save();render()};d.append(b);$("customFoods").append(d)});
+$("medList").innerHTML="";$("todayMeds").innerHTML="";state.meds.forEach((m,i)=>{let d=document.createElement("div");d.className="food";d.innerHTML=`<div style="flex:1"><strong>${m.name}</strong><div class="small">${m.dose||""} · ${m.time} · ${m.freq}</div></div>`;let edit=document.createElement("button");edit.className="secondary";edit.textContent=bn?"Edit":"Edit";edit.onclick=()=>{ $("medName").value=m.name;$("medDose").value=m.dose;$("medTime").value=m.time;$("medFreq").value=m.freq;state.editMed=i;save()};let del=document.createElement("button");del.className="danger";del.textContent=bn?"মুছুন":"Delete";del.onclick=()=>{state.meds.splice(i,1);save();render()};d.append(edit,del);$("medList").append(d);let t=d.cloneNode(true);$("todayMeds").append(t)});
+$("waterGoal").value=state.goal;$("waterGoalText").textContent=state.goal;$("waterCount").textContent=state.water[weekKey()]||0;
+$("navToday").textContent=bn?"আজকের খাবার":"Today";$("navChart").textContent=bn?"খাবারের চার্ট":"Food chart";$("navMeds").textContent=bn?"ওষুধ":"Medicine";$("navWater").textContent=bn?"পানি":"Water";$("navSettings").textContent=bn?"সেটিংস":"Settings";
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab));});
+$("langBtn").onclick=()=>{state.lang=state.lang==="bn"?"en":"bn";save();location.reload()};
+$("saveWeekBtn").onclick=()=>{let w=Number($("currentWeek").value);if(w<1||w>40||!Number.isInteger(w)){alert("১ থেকে ৪০-এর মধ্যে সঠিক সপ্তাহ লিখুন");return}state.week=w;save();render()};
+$("weekSelect").onchange=()=>renderMealBlocks($("chartMeals"),Number($("weekSelect").value),dayIndex());
+$("addFoodBtn").onclick=()=>{let name=$("foodName").value.trim();if(!name)return;state.customFoods.push({name,meal:Number($("foodMeal").value),week:Number($("weekSelect").value)});$("foodName").value="";save();render()};
+$("saveMedBtn").onclick=()=>{let name=$("medName").value.trim();if(!name)return;let m={name,dose:$("medDose").value.trim(),time:$("medTime").value,freq:$("medFreq").value};if(Number.isInteger(state.editMed)){state.meds[state.editMed]=m;delete state.editMed}else state.meds.push(m);$("medName").value=$("medDose").value="";save();render()};
+$("addWaterBtn").onclick=()=>{state.water[weekKey()]=(state.water[weekKey()]||0)+1;save();render()};$("resetWaterBtn").onclick=()=>{state.water[weekKey()]=0;save();render()};$("waterGoal").onchange=()=>{state.goal=Math.max(1,Math.min(20,Number($("waterGoal").value)||8));save();render()};
+$("notifyBtn").onclick=async()=>{if(!("Notification"in window)){$("notifyStatus").textContent="এই ব্রাউজারে notification সমর্থিত নয়।";return}let p=await Notification.requestPermission();$("notifyStatus").textContent=p==="granted"?"Notification permission granted.":"Notification permission: "+p;if(p==="granted")new Notification("Mom's Pregnancy Care",{body:"রিমাইন্ডার চালু করার অনুমতি দেওয়া হয়েছে।"})};
+$("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="mom-pregnancy-care-backup.json";a.click();URL.revokeObjectURL(a.href)};
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+render();
