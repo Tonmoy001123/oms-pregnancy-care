@@ -11,26 +11,60 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Mom's Pregnancy Care</title>
 <style>
-:root{--pink:#f7e5ed;--rose:#a84e72;--ink:#342b30;--muted:#776d72;--card:#fff;--line:#eadde3;--green:#287d59}
-*{box-sizing:border-box}body{margin:0;background:#fff9fb;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{padding:22px 18px 16px;background:linear-gradient(135deg,#f9e6ee,#fff4e9);border-radius:0 0 25px 25px}
-h1{font-size:23px;margin:0 0 5px}h2{font-size:18px;margin:0 0 12px}p{line-height:1.45}
+:root{--pink:#f8e4ed;--rose:#c45f88;--deep:#91415f;--ink:#382b32;--muted:#81717a;--card:#fff;--line:#f0dce5;--green:#4c9875;--cream:#fff8f4}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff7fa 0,#fffaf7 55%,#fff 100%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:24px 19px 20px;background:linear-gradient(145deg,#f9dce8,#fff0e7 72%,#fff8f0);border-radius:0 0 30px 30px;box-shadow:0 8px 24px #a84e7212;position:relative;overflow:hidden}
+header:after{content:"🌷";position:absolute;right:17px;top:66px;font-size:52px;opacity:.22;transform:rotate(15deg)}
+h1{font-size:22px;margin:0 0 5px;letter-spacing:-.4px}h2{font-size:17px;margin:0 0 12px}p{line-height:1.5}
 .small{font-size:12px;color:var(--muted)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-button,select,input{font:inherit}button{border:0;border-radius:12px;padding:10px 13px;background:var(--rose);color:white;font-weight:600}
-button.secondary{background:#f2e8ed;color:var(--rose)}button.danger{background:#f8e6e6;color:#9a3434}
-nav{display:flex;gap:7px;overflow:auto;padding:12px 12px 4px;position:sticky;top:0;background:#fff9fb;z-index:5}
-nav button{white-space:nowrap;background:#f2e8ed;color:var(--rose);padding:9px 12px}nav button.active{background:var(--rose);color:white}
-main{padding:14px;max-width:760px;margin:auto}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin:10px 0;box-shadow:0 3px 12px #5b26300a}
+button,select,input{font:inherit}button{border:0;border-radius:14px;padding:11px 14px;background:var(--rose);color:white;font-weight:650;box-shadow:0 3px 8px #c45f8820;cursor:pointer}button:active{transform:scale(.98)}
+button.secondary{background:#f8eaf0;color:var(--deep);box-shadow:none}button.danger{background:#fff0f0;color:#a33f4a;box-shadow:none}
+nav{display:flex;gap:7px;overflow:auto;padding:12px 12px 5px;position:sticky;top:0;background:#fff9fbeb;backdrop-filter:blur(12px);z-index:5;scrollbar-width:none}
+nav button{white-space:nowrap;background:#f7eaf0;color:var(--deep);padding:9px 12px;font-size:13px;box-shadow:none}nav button.active{background:var(--rose);color:white}
+main{padding:13px;max-width:760px;margin:auto}.card{background:var(--card);border:1px solid var(--line);border-radius:21px;padding:16px;margin:11px 0;box-shadow:0 5px 18px #6d33400a}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}
-input,select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;background:white;color:var(--ink)}
-.food{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f3ebef}.food:last-child{border:0}
+input,select{width:100%;border:1px solid var(--line);border-radius:13px;padding:12px;background:#fffdfd;color:var(--ink);outline-color:#d98eaa}
+.food{display:flex;gap:9px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f6edf1}.food:last-child{border:0}
 .food input{width:19px;height:19px;margin-top:2px;accent-color:var(--rose)}
-.pill{display:inline-block;background:#f7eaf0;color:var(--rose);padding:5px 9px;border-radius:20px;font-size:12px}
-.progress{height:8px;background:#f1e7eb;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;background:#c66c91}
+.pill{display:inline-block;background:#f9eaf0;color:var(--deep);padding:6px 10px;border-radius:20px;font-size:12px}
+.progress{height:9px;background:#f1e7eb;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#d77e9f,#e7a7a9);border-radius:10px;transition:width .25s}
 .hidden{display:none!important}.muted{color:var(--muted)}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.heroBaby{display:flex;align-items:center;gap:13px;background:linear-gradient(120deg,#fff0f5,#fff8f0);border:1px solid #f5dce6;border-radius:20px;padding:13px;margin:12px 0 15px}
+.babyArt{width:76px;height:76px;flex:0 0 76px;border-radius:24px;background:#f9dce8;display:grid;place-items:center;font-size:44px;box-shadow:inset 0 -5px 0 #f1c5d6}
+.reminder{border:1px solid #f2dce5;border-radius:15px;padding:12px;margin:9px 0;background:#fffafb}
+.reminder.due{border-color:#e6a3b8;background:#fff2f6}
+.reminder .meta{font-size:12px;color:var(--muted);margin-top:4px}
+.statline{display:flex;gap:8px;flex-wrap:wrap}.statline .pill{background:#fff}
 footer{text-align:center;padding:24px;color:var(--muted);font-size:12px}
 @media(min-width:650px){main{padding:22px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Mother's joyful dashboard */
+body{background:radial-gradient(circle at 5% 8%,#ffe1ec 0,transparent 30%),radial-gradient(circle at 95% 18%,#f7d8f3 0,transparent 28%),linear-gradient(180deg,#fff8fb,#fffaf5 60%,#fff)}
+header{padding:27px 19px 24px;background:linear-gradient(135deg,#f6bfd3 0%,#f8d5dc 42%,#e9c9ed 100%);border-radius:0 0 34px 34px;box-shadow:0 12px 30px #ad5c7d22}
+header:before{content:"✿  ♡  ✿";position:absolute;left:18px;bottom:9px;color:#fff9;font-size:20px;letter-spacing:9px}
+header:after{content:"🌸";right:18px;top:76px;font-size:62px;opacity:.38}
+header h1{font-size:24px;color:#63394d}
+header .small{color:#80596b}
+.heroBaby{background:linear-gradient(120deg,#fff0f6,#fff8ef 55%,#f7edff);padding:17px;border-radius:25px;box-shadow:0 9px 24px #b85b7d12}
+.babyArt{width:88px;height:88px;flex-basis:88px;border-radius:28px;background:linear-gradient(145deg,#f8d1e0,#fff0e8);font-size:49px;box-shadow:inset 0 -5px 0 #eebbd0,0 5px 14px #b85b7d15}
+.card{border-radius:24px;border-color:#f3dce7;box-shadow:0 8px 24px #8f49600c}
+.card h2{color:#75435a}
+.pill{background:#ffedf4;color:#98506e}
+button{background:linear-gradient(135deg,#d86f9a,#bd5683);border-radius:16px}
+button.secondary{background:#ffedf4;color:#944d6b}
+nav{box-shadow:0 5px 18px #a95c7810}
+nav button{border-radius:18px}
+nav button.active{background:linear-gradient(135deg,#d86f9a,#bd5683)}
+.dashboardGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.dashboardTile{border:1px solid #f1d9e5;border-radius:20px;padding:13px;background:linear-gradient(145deg,#fff,#fff5f8);min-height:84px}
+.dashboardTile strong{display:block;color:#80455f;margin:4px 0}
+.clockFace{font-size:28px;font-weight:750;letter-spacing:1px;color:#8f4968}
+.timerControls{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.timerControls button{flex:1;min-width:78px}
+.foodTimerFace{font-size:25px;font-weight:750;color:#a34f72;font-variant-numeric:tabular-nums}
+@media(min-width:650px){.dashboardGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -48,6 +82,30 @@ footer{text-align:center;padding:24px;color:var(--muted);font-size:12px}
 </nav>
 <main>
 <section id="today" class="tab">
+ <div class="heroBaby"><div class="babyArt">👶🏻</div><div><strong id="welcomeTitle">মা ও ছোট্ট সোনার যত্ন</strong><div class="small" id="welcomeSub">প্রতিদিনের ছোট ছোট যত্নে সুন্দর মাতৃত্বযাত্রা 🌷</div><div class="statline" style="margin-top:8px"><span class="pill">💕 Mom Care</span><span class="pill">40 Weeks</span></div></div></div>
+ <div class="dashboardGrid">
+  <div class="dashboardTile"><span>🕰️</span><strong id="liveClock" class="clockFace">--:--</strong><span class="small" id="clockDate">আজকের সময়</span></div>
+  <div class="dashboardTile"><span>🤰</span><strong id="homeWeek">Baby journey</strong><span class="small">একসাথে ৪০ সপ্তাহের পথচলা</span></div>
+  <div class="dashboardTile"><span>🥗</span><strong>আজকের ৫ বেলা</strong><span class="small">মা ও শিশুর পুষ্টির যত্ন</span></div>
+  <div class="dashboardTile"><span>💗</span><strong>একটু নিজের যত্ন</strong><span class="small">প্রতিদিন তুমি অসাধারণ</span></div>
+ </div>
+ <div class="card">
+  <div class="row"><h2>🍓 খাবারের পরবর্তী সময়</h2><span class="pill" id="foodStatus">Food reminder</span></div>
+  <div id="foodReminderPanel"><p class="small">পরবর্তী খাবারের সময় এখানে দেখা যাবে।</p></div>
+  <div class="foodTimerFace" id="foodCountdown">--:--:--</div>
+  <p class="small" id="foodCountdownLabel">পরবর্তী খাবার পর্যন্ত বাকি</p>
+ </div>
+ <div class="card">
+  <div class="row"><h2>⏱️ Mom's Timer Watch</h2><span class="pill">সময় তোমার জন্য</span></div>
+  <div class="grid">
+   <div><div class="small">Stopwatch</div><div class="clockFace" id="stopwatchDisplay">00:00</div></div>
+   <div><div class="small">Countdown</div><div class="clockFace" id="countdownDisplay">05:00</div></div>
+  </div>
+  <div class="timerControls"><button id="swStart">Start</button><button class="secondary" id="swReset">Reset</button></div>
+  <div class="grid" style="margin-top:10px"><div><label>Timer minutes</label><input id="timerMinutes" type="number" min="1" max="180" value="5"></div><div class="timerControls" style="align-items:end"><button id="timerStart">Start</button><button class="secondary" id="timerReset">Reset</button></div></div>
+ </div>
+ <div class="card"><div class="row"><h2 id="reminderHomeTitle">⏰ ওষুধের রিমাইন্ডার</h2><span class="pill" id="reminderCount">0</span></div><div id="reminderPanel"><p class="small">ওষুধের সময়সূচি এখানে দেখা যাবে।</p></div></div>
+
  <div class="card">
   <div class="row"><h2 id="todayTitle">আজকের খাবারের তালিকা</h2><span class="pill" id="dateText"></span></div>
   <p class="small" id="todayHint">প্রতি বেলা থেকে মা যা খাবেন, সেটিতে টিক দিন। একাধিক অপশনও বেছে নিতে পারবেন।</p>
@@ -76,6 +134,7 @@ footer{text-align:center;padding:24px;color:var(--muted);font-size:12px}
   <label id="medNameLabel">ওষুধের নাম</label><input id="medName" placeholder="যেমন: চিকিৎসকের দেওয়া ভিটামিন">
   <div class="grid"><div><label id="doseLabel">ডোজ</label><input id="medDose" placeholder="যেমন: 1 tablet"></div><div><label id="timeLabel">সময়</label><input id="medTime" type="time" value="08:00"></div></div>
   <label id="freqLabel">কতবার?</label><select id="medFreq"><option>প্রতিদিন একবার</option><option>প্রতিদিন দুইবার</option><option>প্রতিদিন তিনবার</option><option>ডাক্তারের নির্দেশ অনুযায়ী</option></select>
+  <label id="reminderScheduleLabel">রিমাইন্ডারের সময়</label><select id="medSchedule"><option value="time">নির্দিষ্ট সময় অনুযায়ী</option><option value="lunch">দুপুরের খাবারের পর (১৩:৩০)</option><option value="dinner">রাতের খাবারের পর (২০:০০)</option></select>
   <div class="actions"><button id="saveMedBtn">ওষুধ সংরক্ষণ</button></div>
   <div id="medList"></div>
  </div>
@@ -97,7 +156,7 @@ footer{text-align:center;padding:24px;color:var(--muted);font-size:12px}
  </div>
  <div class="card">
   <h2 id="reminderTitle">রিমাইন্ডার</h2>
-  <p class="small" id="reminderNote">iPhone-এ Home Screen-এ যোগ করার পর Notification অনুমতি চাইতে পারবেন। নির্ভরযোগ্য নির্দিষ্ট-সময় নোটিফিকেশনের জন্য আলাদা push-notification সার্ভার প্রয়োজন হতে পারে।</p>
+  <p class="small" id="reminderNote">অ্যাপ খোলা থাকলে নির্ধারিত সময়ে নোটিফিকেশন ও ১০ মিনিট পরপর মনে করানো হবে, যতক্ষণ না খাওয়ার বিষয়টি নিশ্চিত করেন। iPhone-এ ব্যাকগ্রাউন্ডে নির্ভরযোগ্য অ্যালার্টের জন্য push server প্রয়োজন।</p>
   <button id="notifyBtn">Notification অনুমতি দিন</button>
   <p class="small" id="notifyStatus"></p>
  </div>

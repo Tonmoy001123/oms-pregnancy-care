@@ -3,8 +3,8 @@
   "short_name": "Mom Care",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#fff9fb",
-  "theme_color": "#f8e9ef",
+  "background_color": "#fff7fa",
+  "theme_color": "#f8e4ed",
   "lang": "bn",
   "icons": [
     {
