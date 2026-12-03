@@ -116,6 +116,12 @@ nav button.active{background:linear-gradient(135deg,#d86f9a,#bd5683)}
   <label id="foodMealLabel">কোন বেলা?</label><select id="foodMeal"></select>
   <div class="actions"><button id="addFoodBtn">খাবার যোগ করুন</button></div>
   <div id="customFoods"></div>
+  <hr><h3>➕ নতুন খাবারের বেলা যোগ করুন</h3>
+  <label>বেলার নাম</label><input id="newMealName" placeholder="যেমন: ঘুমানোর আগে হালকা খাবার">
+  <label>খাওয়ার সময়</label><input id="newMealTime" type="time" value="21:30">
+  <label>খাবারের নাম (কমা দিয়ে আলাদা)</label><input id="newMealFoods" placeholder="দুধ, কলা, টোস্ট">
+  <div class="actions"><button id="addMealSectionBtn">নতুন বেলা যোগ করুন</button></div>
+  <div id="mealSectionsList"></div>
  </div>
 </section>
 <section id="meds" class="tab hidden">
@@ -123,7 +129,7 @@ nav button.active{background:linear-gradient(135deg,#d86f9a,#bd5683)}
   <h2 id="medTitle">ওষুধ ও ভিটামিন</h2>
   <label id="medNameLabel">ওষুধের নাম</label><input id="medName" placeholder="যেমন: চিকিৎসকের দেওয়া ভিটামিন">
   <div class="grid"><div><label id="doseLabel">ডোজ</label><input id="medDose" placeholder="যেমন: 1 tablet"></div><div><label id="timeLabel">সময়</label><input id="medTime" type="time" value="08:00"></div></div>
-  <label id="freqLabel">কতবার?</label><select id="medFreq"><option>প্রতিদিন একবার</option><option>প্রতিদিন দুইবার</option><option>প্রতিদিন তিনবার</option><option>ডাক্তারের নির্দেশ অনুযায়ী</option></select>
+  <label id="freqLabel">কতবার?</label><select id="medFreq"><option value="daily1">প্রতিদিন একবার</option><option value="daily2">প্রতিদিন দুইবার</option><option value="daily3">প্রতিদিন তিনবার</option><option value="every2">প্রতি ২ দিন পর একবার</option><option value="every3">প্রতি ৩ দিন পর একবার</option><option value="weekly">সপ্তাহে একবার</option><option value="doctor">ডাক্তারের নির্দেশ অনুযায়ী</option></select>
   <label id="reminderScheduleLabel">রিমাইন্ডারের সময়</label><select id="medSchedule"><option value="time">নির্দিষ্ট সময় অনুযায়ী</option><option value="lunch">দুপুরের খাবারের পর (১৩:৩০)</option><option value="dinner">রাতের খাবারের পর (২০:০০)</option></select>
   <div class="actions"><button id="saveMedBtn">ওষুধ সংরক্ষণ</button></div>
   <div id="medList"></div>

@@ -34,3 +34,10 @@ Data safety:
 - The app stores personal data in this browser's localStorage under the key "momcare". The updated app keeps this key to preserve existing browser data when the same origin/domain is used.
 - Before updating, open the old app and use Backup Download. Keep the JSON backup safe.
 - Do not change the GitHub Pages repository/domain/path if you want the same localStorage origin to remain. LocalStorage is tied to the exact origin; a different URL may not see the old data.
+
+Pink V6 additions:
+- Medicine frequency now includes every 2 days, every 3 days, and once weekly. These schedules repeat at the saved medicine time, anchored to the date the medicine entry was first created. Confirming a dose acknowledges only that occurrence; the next scheduled occurrence remains active.
+- Existing medicine entries are migrated to a daily frequency by default when their previous frequency was stored as Bengali text.
+- Foods in each meal section can be edited or deleted. Built-in food edits/deletions are saved for the corresponding 4-week menu cycle; custom foods remain editable/deletable.
+- Add an extra meal section with its own title, time, and comma-separated food options. Extra meal sections also participate in meal-time reminders and the next-meal countdown.
+- Medicine and food reminders still require the app to be open/foregrounded for reliable checking; background delivery is not guaranteed on iOS without a push service.
