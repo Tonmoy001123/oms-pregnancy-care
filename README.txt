@@ -41,3 +41,9 @@ Pink V6 additions:
 - Foods in each meal section can be edited or deleted. Built-in food edits/deletions are saved for the corresponding 4-week menu cycle; custom foods remain editable/deletable.
 - Add an extra meal section with its own title, time, and comma-separated food options. Extra meal sections also participate in meal-time reminders and the next-meal countdown.
 - Medicine and food reminders still require the app to be open/foregrounded for reliable checking; background delivery is not guaranteed on iOS without a push service.
+
+
+Pink V7 update:
+- The homepage food list is now read-only: it shows meal choices and checkboxes, with no Edit/Delete controls.
+- Edit and Delete controls remain in the Food Chart section only. Changes made there are saved to the shared momcare data and immediately reflected on the homepage food list.
+- Service worker cache is bumped to mom-care-v7 so the updated interface is fetched after deployment.
