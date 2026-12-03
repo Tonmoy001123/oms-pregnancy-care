@@ -60,8 +60,6 @@ nav button.active{background:linear-gradient(135deg,#d86f9a,#bd5683)}
 .dashboardTile{border:1px solid #f1d9e5;border-radius:20px;padding:13px;background:linear-gradient(145deg,#fff,#fff5f8);min-height:84px}
 .dashboardTile strong{display:block;color:#80455f;margin:4px 0}
 .clockFace{font-size:28px;font-weight:750;letter-spacing:1px;color:#8f4968}
-.timerControls{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.timerControls button{flex:1;min-width:78px}
 .foodTimerFace{font-size:25px;font-weight:750;color:#a34f72;font-variant-numeric:tabular-nums}
 @media(min-width:650px){.dashboardGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
@@ -95,15 +93,7 @@ nav button.active{background:linear-gradient(135deg,#d86f9a,#bd5683)}
   <div class="foodTimerFace" id="foodCountdown">--:--:--</div>
   <p class="small" id="foodCountdownLabel">পরবর্তী খাবার পর্যন্ত বাকি</p>
  </div>
- <div class="card">
-  <div class="row"><h2>⏱️ Mom's Timer Watch</h2><span class="pill">সময় তোমার জন্য</span></div>
-  <div class="grid">
-   <div><div class="small">Stopwatch</div><div class="clockFace" id="stopwatchDisplay">00:00</div></div>
-   <div><div class="small">Countdown</div><div class="clockFace" id="countdownDisplay">05:00</div></div>
-  </div>
-  <div class="timerControls"><button id="swStart">Start</button><button class="secondary" id="swReset">Reset</button></div>
-  <div class="grid" style="margin-top:10px"><div><label>Timer minutes</label><input id="timerMinutes" type="number" min="1" max="180" value="5"></div><div class="timerControls" style="align-items:end"><button id="timerStart">Start</button><button class="secondary" id="timerReset">Reset</button></div></div>
- </div>
+
  <div class="card"><div class="row"><h2 id="reminderHomeTitle">⏰ ওষুধের রিমাইন্ডার</h2><span class="pill" id="reminderCount">0</span></div><div id="reminderPanel"><p class="small">ওষুধের সময়সূচি এখানে দেখা যাবে।</p></div></div>
 
  <div class="card">
@@ -153,6 +143,13 @@ nav button.active{background:linear-gradient(135deg,#d86f9a,#bd5683)}
   <label id="currentWeekLabel">বর্তমান গর্ভাবস্থার সপ্তাহ (১–৪০)</label><input id="currentWeek" type="number" min="1" max="40" placeholder="যেমন: ১৪">
   <div class="actions"><button id="saveWeekBtn">সপ্তাহ সংরক্ষণ</button></div>
   <p class="small" id="weekNote">সঠিক সপ্তাহটি Neuvola/আল্ট্রাসাউন্ডের তারিখ অনুযায়ী দিন।</p>
+ </div>
+ <div class="card" id="foodTimeSettingsCard">
+  <h2 id="foodTimeSettingsTitle">🍽️ খাবারের সময় কাস্টমাইজ</h2>
+  <p class="small" id="foodTimeSettingsNote">প্রতিটি বেলার সময় বদলে Save করলে নতুন সময় অনুযায়ী খাবারের রিমাইন্ডার চলবে।</p>
+  <div class="grid" id="foodTimeInputs"></div>
+  <div class="actions"><button id="saveFoodTimesBtn">সময়গুলো সংরক্ষণ</button></div>
+  <p class="small" id="foodTimeSaveStatus" aria-live="polite"></p>
  </div>
  <div class="card">
   <h2 id="reminderTitle">রিমাইন্ডার</h2>

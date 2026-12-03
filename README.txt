@@ -5,17 +5,18 @@ Features:
 - 40-week pregnancy journey
 - Five daily meal sections with multiple sample options
 - Add/delete custom foods
-- Food-time reminders at 08:00, 11:00, 13:30, 16:30 and 20:00
+- Customizable meal times in Settings (defaults: 08:00, 11:00, 13:30, 16:30 and 20:00)
 - Confirm "মা খাবার খেয়েছে" after eating; then the home-page countdown runs to the next scheduled meal
-- Live digital clock, stopwatch and adjustable countdown timer on the homepage
+- Live digital clock and food countdown on the homepage (standalone Mom Timer Watch removed)
+- Each of the five meal headings displays its scheduled time in 12-hour format
 - Medicine name, dose, time, frequency, edit/delete
 - In-app ongoing/upcoming medicine reminders; repeat every 10 minutes while app is open until confirmed
 - Water tracker, Bengali/English toggle, localStorage and JSON backup export
 - Offline app shell through service worker
 
 Important limitations:
-- Food and medicine reminders are checked while the app page is open/foregrounded. iOS may suspend timers and notifications when the app is closed or in the background. Reliable background alerts require a push-notification service/backend.
-- Food times are defaults in the app code and can be customized in state.foodTimes if needed.
+- Custom meal times must be in chronological order. Food and medicine reminders are checked while the app page is open/foregrounded; food reminders repeat every 10 minutes until the meal is confirmed. iOS may suspend timers and notifications when the app is closed or in the background. Reliable background alerts require a push-notification service/backend.
+- Food times can be changed in Settings; saving updates meal headings, the next-meal countdown, and reminder schedule. A changed meal time creates a fresh reminder for that time.
 - The countdown begins after the user confirms a due meal, and counts toward the next scheduled meal time.
 - Meal suggestions are general examples, not individualized medical advice. Confirm nutrition and food safety with Finnish neuvola/healthcare professionals. Follow clinician/pharmacist instructions for medicines and doses.
 
